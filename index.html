@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Media Background Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">BG<span>Studio</span></div>
+  <p>
+    Remove backgrounds, edit photos & videos, and download your result.
+  </p>
+</header>
+<main>
+  <!-- Upload -->
+  <section class="card upload-section">
+    <h2>1. Upload Media</h2>
+    <div id="dropZone" class="drop-zone">
+      <div class="upload-icon">⬆</div>
+      <h3>Upload Photo or Video</h3>
+      <p>Drag and drop your file here</p>
+      <label for="fileInput" class="main-button">
+        Choose File
+      </label>
+      <input
+        type="file"
+        id="fileInput"
+        accept="image/*,video/*"
+        hidden
+      >
+      <small>
+        Images: JPG, PNG, WEBP • Videos: MP4, WebM
+      </small>
+    </div>
+  </section>
+  <!-- Editor -->
+  <section id="editorSection" class="editor hidden">
+    <!-- Preview -->
+    <div class="card preview-panel">
+      <div class="panel-title">
+        <h2>2. Preview</h2>
+        <button id="resetBtn" class="small-button">
+          Reset
+        </button>
+      </div>
+      <div class="preview-container">
+        <canvas id="canvas"></canvas>
+        <video
+          id="video"
+          playsinline
+          controls
+          class="hidden">
+        </video>
+      </div>
+      <p id="fileInfo"></p>
+    </div>
+    <!-- Controls -->
+    <div class="card controls-panel">
+      <h2>3. Edit Media</h2>
+      <div class="control-group">
+        <label>Background Removal</label>
+        <button id="removeBgBtn" class="main-button full">
+          Remove Green Background
+        </button>
+        <p class="hint">
+          Best for green-screen photos and videos.
+        </p>
+      </div>
+      <div class="control-group">
+        <label for="tolerance">
+          Background Removal Strength
+        </label>
+        <input
+          type="range"
+          id="tolerance"
+          min="20"
+          max="200"
+          value="90"
+        >
+        <span id="toleranceValue">90</span>
+      </div>
+      <div class="control-group">
+        <label for="backgroundColor">
+          Replacement Background
+        </label>
+        <input
+          type="color"
+          id="backgroundColor"
+          value="#ffffff"
+        >
+      </div>
+      <hr>
+      <h3>Adjustments</h3>
+      <div class="control-group">
+        <label>
+          Brightness
+          <span id="brightnessValue">100%</span>
+        </label>
+        <input
+          type="range"
+          id="brightness"
+          min="0"
+          max="200"
+          value="100"
+        >
+      </div>
+      <div class="control-group">
+        <label>
+          Contrast
+          <span id="contrastValue">100%</span>
+        </label>
+        <input
+          type="range"
+          id="contrast"
+          min="0"
+          max="200"
+          value="100"
+        >
+      </div>
+      <div class="control-group">
+        <label>
+          Saturation
+          <span id="saturationValue">100%</span>
+        </label>
+        <input
+          type="range"
+          id="saturation"
+          min="0"
+          max="200"
+          value="100"
+        >
+      </div>
+      <div class="control-group">
+        <label>
+          Blur
+          <span id="blurValue">0px</span>
+        </label>
+        <input
+          type="range"
+          id="blur"
+          min="0"
+          max="10"
+          value="0"
+        >
+      </div>
+      <hr>
+      <h3>Export</h3>
+      <button id="downloadBtn" class="download-button">
+        ↓ Download Edited Media
+      </button>
+      <p id="status"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>BGStudio • Photo & Video Editing Tool</p>
+</footer>
+<script src="script.js"></script>
+</body>
+  </html>
+        
